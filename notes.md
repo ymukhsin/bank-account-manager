@@ -1,0 +1,1 @@
+- Nov 12: Reviewed core concepts and project structure
