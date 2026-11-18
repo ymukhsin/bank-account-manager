@@ -1,2 +1,3 @@
 - Nov 12: Reviewed core concepts and project structure
 - Nov 13: Practiced problem solving and code cleanup
+- Nov 18: Updated progress log and reviewed edge cases
