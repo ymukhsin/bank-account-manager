@@ -20,7 +20,7 @@ g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o bank_app.exe
 ./bank_app.exe
 ```
 
-Only standard C++ headers are used. There is no database, external framework, or extra package.
+No external libraries or packages are required. The project uses the C++ standard library and platform headers needed to create the local data folder.
 
 ## Main menu
 
@@ -67,7 +67,7 @@ Both inherit from abstract `Account` and implement virtual `withdraw()` and `dis
 
 `BankSystem::save()` calls `FileStorage::save()`. Data saves automatically after successful changes and on normal exit. `FileStorage::load()` restores objects when the program starts, with validation so a damaged file does not overwrite the existing information.
 
-The program writes five files (`banks.txt`, `customers.txt`, `accounts.txt`, `admins.txt`, `bank_staff.txt`) inside the **`data/` folder** (relative to the working directory). This folder is created automatically. Files are ignored by Git. Only these five files inside `data/` are loaded; older formats are not supported.
+The program writes five files (`banks.txt`, `customers.txt`, `accounts.txt`, `admins.txt`, `bank_staff.txt`) inside the **`data/` folder** (relative to the working directory). This folder is created automatically. Only these five files inside `data/` are loaded; older formats are not supported.
 
 The new file format stores each customer **once** and tags each account with a bank ID:
 
@@ -93,14 +93,14 @@ The loader reads only the current bank, admin, staff, customer, and account reco
 - `FileStorage` — separate class for saving/loading all data.
 - `BankingException` plus derived exceptions — input and banking error handling.
 
-**Key relationships:** BankSystem composes customers and banks; Customer composes accounts; Account references the bank that issued it; bank staff is associated with one bank. See `uml.mmd` and `docs/Updated_Bank_System_UML.png`.
+**Key relationships:** BankSystem composes customers and banks; Customer composes accounts; Account references the bank that issued it; bank staff is associated with one bank. See `uml.mmd` and `docs/CLASS_EXPLANATIONS.md`.
 
 ## Folder structure
 
 ```text
 include/                  Class declarations (.h)
 src/                      Implementations and main.cpp (.cpp)
-docs/                     UML diagram and design explanations
+docs/                     Design explanations and user-role documentation
 uml.mmd                   Editable Mermaid UML
 data/                    Five current-format saved .txt files
 README.md                 This guide
@@ -114,7 +114,7 @@ README.md                 This guide
 
 - Admin login: username `admin`, password `admin`. One built-in administrator. Admin views bank and customer records but cannot change bank rates or fees.
 - Bank staff: register a bank, log in, and update **only their own bank's** savings interest rate or checking transaction fee. Interest is automatically applied to that bank's existing savings accounts whenever its rate changes; there is no separate Apply Interest menu.
-- Customers: register once, then type a bank **name** when opening each account. Bank-name matching ignores capitalization and leading/trailing spaces.
+- Customers: register once, then type a bank **name** when opening each account. Bank-name matching ignores capitalization.
 - `FileStorage` saves five separate text files in `data/`: `banks.txt`, `customers.txt`, `accounts.txt`, `admins.txt`, and `bank_staff.txt`. Keep all five together. The program creates this folder when saving. No older-format import is included.
 - For demonstration only: passwords are stored in plain text; a production banking app requires secure credential storage.
 
@@ -132,6 +132,6 @@ README.md                 This guide
 0) Logout
 ```
 
-New banks remain PENDING. The admin approves or rejects them by bank name. Rejected and inactive bank records are preserved. Only APPROVED banks allow staff login or customer transactions. Existing files with eight-field BANK records load as APPROVED.
+New banks remain PENDING. The admin approves or rejects them by bank name. Rejected and inactive bank records are preserved. Only APPROVED banks allow staff login or customer transactions.
 
 The editable class diagram is `uml.mmd`. Open it in https://mermaid.live/ to export an updated PNG/SVG.
