@@ -4,7 +4,3 @@ bank_data.txt
 *.o
 .DS_Store
 **/.DS_Store
-
-# Runtime state written by the app — never commit customer/admin data
-data/*.txt
-!data/.gitkeep
