@@ -38,4 +38,6 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run the domain test suite
-        run: ./tests/run_tests.sh
+        # Invoked through bash on purpose: this repo sets core.filemode=false
+        # (NTFS), so a committed script cannot carry the executable bit.
+        run: bash tests/run_tests.sh
