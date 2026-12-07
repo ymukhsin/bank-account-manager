@@ -1,0 +1,31 @@
+name: CI
+
+# Runs on every push to main and on every pull request targeting main.
+# "strict" branch protection means a PR cannot merge while this is red,
+# so main is never allowed to hold code that does not compile.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: build (g++)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Show the compiler version
+        run: g++ --version | head -1
+
+      - name: Compile every translation unit with warnings enabled
+        run: g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o bank_app
+
+      - name: Confirm the binary was produced
+        run: |
+          test -x bank_app || { echo "bank_app was not produced"; exit 1; }
+          file bank_app
+          echo "build OK"
