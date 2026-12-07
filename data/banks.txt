@@ -1,1 +1,0 @@
-BANK|B001|deu|01000000000|deu@example.com|Busan, South Korea|0.05|2|APPROVED
