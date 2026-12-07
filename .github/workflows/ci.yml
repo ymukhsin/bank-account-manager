@@ -29,3 +29,15 @@ jobs:
           test -x bank_app || { echo "bank_app was not produced"; exit 1; }
           file bank_app
           echo "build OK"
+
+  test:
+    name: test (g++)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Run the domain test suite
+        # Invoked through bash on purpose: this repo sets core.filemode=false
+        # (NTFS), so a committed script cannot carry the executable bit.
+        run: bash tests/run_tests.sh
