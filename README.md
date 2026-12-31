@@ -63,6 +63,152 @@ Classroom demo credentials: `admin` / `admin`. The administrator can list banks 
 
 Both inherit from abstract `Account` and implement virtual `withdraw()` and `display()` (runtime polymorphism).
 
+## Demo session
+
+A real `./bank_app` run: one customer registers once, opens a savings and a checking account at DEU Bank, deposits, withdraws, and views the combined profile.
+
+<details>
+<summary><b>Show the terminal transcript (verbatim, 132 lines)</b></summary>
+
+```text
+
+========== DEU BANK SYSTEM ==========
+1) Admin login
+2) Bank staff registration
+3) Bank staff login
+4) Customer portal
+0) Exit
+Choice: 4
+
+--- Customer Portal ---
+1) Register
+2) Login
+0) Back
+Choice: 1
+Full name: Aziza Karimova
+Phone: 01012345678
+Email: aziza@example.com
+Create password: demo1234
+Registered! Your customer ID: 1001
+
+--- Welcome, Aziza Karimova ---
+1) View my accounts
+2) Deposit
+3) Withdraw
+4) Open savings account
+5) Open checking account
+0) Logout
+Choice: 4
+
+========== APPROVED BANKS ==========
+deu (B001)
+Enter bank name: deu
+Initial balance: 500000
+Minimum balance: 10000
+Savings account opened: B001-10000001
+
+--- Welcome, Aziza Karimova ---
+1) View my accounts
+2) Deposit
+3) Withdraw
+4) Open savings account
+5) Open checking account
+0) Logout
+Choice: 5
+
+========== APPROVED BANKS ==========
+deu (B001)
+Enter bank name: deu
+Initial balance: 250000
+Overdraft limit: 100000
+Checking account opened: B001-10000002
+
+--- Welcome, Aziza Karimova ---
+1) View my accounts
+2) Deposit
+3) Withdraw
+4) Open savings account
+5) Open checking account
+0) Logout
+Choice: 2
+Account number: B001-10000001
+Amount: 150000
+Transaction successful and saved.
+
+--- Welcome, Aziza Karimova ---
+1) View my accounts
+2) Deposit
+3) Withdraw
+4) Open savings account
+5) Open checking account
+0) Logout
+Choice: 3
+Account number: B001-10000002
+Amount: 50000
+Transaction successful and saved.
+
+--- Welcome, Aziza Karimova ---
+1) View my accounts
+2) Deposit
+3) Withdraw
+4) Open savings account
+5) Open checking account
+0) Logout
+Choice: 1
+
+========== CUSTOMER PROFILE ==========
+Customer ID: 1001
+Name: Aziza Karimova
+Phone: 01012345678
+Email: aziza@example.com
+
+============= MY ACCOUNTS ============
+
+ACCOUNT #1 - Savings
+Bank: deu (B001)
+
+Savings Account (Bank B001)
+Account Number: B001-10000001
+Balance: 650000
+Interest Rate: 0.05
+Minimum Balance: 10000
+
+ACCOUNT #2 - Checking
+Bank: deu (B001)
+
+Checking Account (Bank B001)
+Account Number: B001-10000002
+Balance: 199998
+Overdraft Limit: 100000
+Transaction Fee: 2
+
+============= SUMMARY ===============
+Total accounts: 2
+Total balance across all banks: 849998
+
+--- Welcome, Aziza Karimova ---
+1) View my accounts
+2) Deposit
+3) Withdraw
+4) Open savings account
+5) Open checking account
+0) Logout
+Choice: 0
+
+========== DEU BANK SYSTEM ==========
+1) Admin login
+2) Bank staff registration
+3) Bank staff login
+4) Customer portal
+0) Exit
+Choice: 0
+Data saved automatically.
+```
+
+</details>
+
+Full log: [`docs/demo-session.txt`](docs/demo-session.txt)
+
 ## File saving (FileStorage)
 
 `BankSystem::save()` calls `FileStorage::save()`. Data saves automatically after successful changes and on normal exit. `FileStorage::load()` restores objects when the program starts, with validation so a damaged file does not overwrite the existing information.
